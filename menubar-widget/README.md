@@ -3,16 +3,17 @@
 Tiny Swift menu bar app that starts/stops the `claude-usage` dashboard, with a
 "Launch at Login" toggle.
 
-## Build
+## Install
+
+macOS + Xcode command line tools (`xcode-select --install`) + python3.
 
 ```sh
-swiftc -O menubar-widget/main.swift -o menubar-widget/ClaudeUsageWidget
-open -a ... # or just run it detached:
-menubar-widget/ClaudeUsageWidget &
+git clone https://github.com/IDSTUK/claude-usage.git ~/claude-usage
+sh ~/claude-usage/menubar-widget/install.sh
 ```
 
-Expects this repo checked out at `~/claude-usage` (the widget shells out to
-`cli.py dashboard --port 8080`).
+Builds the widget, scans your Claude logs, and launches it. Works from any
+checkout path — the widget reads `CLAUDE_USAGE_DIR`, defaulting to `~/claude-usage`.
 
 ## Menu
 

@@ -1,8 +1,9 @@
 import Cocoa
 
-let dashboardDir = "/Users/domkits2024/claude-usage"
+// ponytail: repo location = CLAUDE_USAGE_DIR or ~/claude-usage; hardcode-free so any user can build it.
+let dashboardDir = ProcessInfo.processInfo.environment["CLAUDE_USAGE_DIR"] ?? NSHomeDirectory() + "/claude-usage"
 let dashboardURL = URL(string: "http://localhost:8080")!
-let widgetBinaryPath = "/Users/domkits2024/claude-usage/menubar-widget/ClaudeUsageWidget"
+let widgetBinaryPath = dashboardDir + "/menubar-widget/ClaudeUsageWidget"
 let launchAgentLabel = "com.domkits.claude-usage-widget"
 let launchAgentPath = NSHomeDirectory() + "/Library/LaunchAgents/\(launchAgentLabel).plist"
 
@@ -87,6 +88,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 <array>
                     <string>\(widgetBinaryPath)</string>
                 </array>
+                <key>EnvironmentVariables</key>
+                <dict>
+                    <key>CLAUDE_USAGE_DIR</key>
+                    <string>\(dashboardDir)</string>
+                </dict>
                 <key>RunAtLoad</key>
                 <true/>
                 <key>KeepAlive</key>
