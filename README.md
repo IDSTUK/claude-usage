@@ -177,6 +177,19 @@ See [vscode-extension/README.md](vscode-extension/README.md) for settings, comma
 
 ---
 
+## macOS menubar widget
+
+This fork adds a tiny Swift menu bar app that turns the dashboard on and off from
+the menu bar, with a **Launch at Login** toggle.
+
+```sh
+sh menubar-widget/install.sh
+```
+
+See [menubar-widget/README.md](menubar-widget/README.md).
+
+---
+
 ## Files
 
 | File | Purpose |
