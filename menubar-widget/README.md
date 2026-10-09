@@ -1,25 +1,27 @@
-# Claude Usage Menubar Widget (macOS)
+# Token Dashboard (macOS menu bar app)
 
-Tiny Swift menu bar app that starts/stops the `claude-usage` dashboard, with a
-"Launch at Login" toggle.
+A small menu bar app that starts and stops the `claude-usage` dashboard.
 
 ## Install
 
-macOS + Xcode command line tools (`xcode-select --install`) + python3.
+macOS 14+, Xcode (for `swiftc` and `actool`), and python3.
 
 ```sh
 git clone https://github.com/IDSTUK/claude-usage.git ~/claude-usage
-sh ~/claude-usage/menubar-widget/install.sh
+~/claude-usage/menubar-widget/install.sh
 ```
 
-Builds the widget, scans your Claude logs, and launches it. Works from any
-checkout path — the widget reads `CLAUDE_USAGE_DIR`, defaulting to `~/claude-usage`.
+This builds `Token Dashboard.app`, scans your Claude logs, installs the app to
+`/Applications` and launches it. It adds itself as a login item on first run.
+The app reads `CLAUDE_USAGE_DIR` and falls back to `~/claude-usage`.
 
-## Menu
+## Panel
 
-- **Turn On / Off** — starts/kills the dashboard server, opens http://localhost:8080
-- **Open Dashboard** — reopens the tab
-- **Launch at Login** — writes/removes `~/Library/LaunchAgents/com.domkits.claude-usage-widget.plist`
-- **Quit** — stops the server and exits
+- **Switch.** Starts or stops the dashboard server on http://localhost:8080
+  and opens it in your browser.
+- **Open Dashboard.** Opens the dashboard tab again.
+- **Launch at login** and **Quit Token Dashboard.** Quitting also stops the
+  server.
 
-No dependencies beyond the Swift toolchain that ships with Xcode command line tools.
+`WidgetChrome.swift` is the shared panel design used by all the domkits menu
+bar apps; its canonical copy lives in the OmniWidget repo.
